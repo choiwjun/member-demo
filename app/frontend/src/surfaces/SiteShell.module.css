@@ -1,0 +1,229 @@
+/* SiteShell — full-screen premium app with segment pill */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ── Top bar ─────────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  height: 56px;
+  padding: 0 var(--sp-5);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Brand */
+.brand { display:flex; align-items:center; gap:var(--sp-2); flex-shrink:0; }
+.brandMark {
+  width: 28px; height: 28px;
+  border-radius: var(--r-sm);
+  background: var(--primary);
+  flex-shrink: 0;
+}
+.brandName {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+/* Segment pill */
+.segmentPill {
+  display: flex;
+  align-items: center;
+  background: var(--surface-2);
+  border-radius: var(--r-pill);
+  padding: 3px;
+  gap: 2px;
+}
+.seg {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  height: 32px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  font-family: var(--font);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+.seg:hover:not(.segActive) { color: var(--ink); }
+.segActive {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--e1);
+}
+
+/* Right */
+.right { display:flex; align-items:center; gap:var(--sp-3); flex-shrink:0; }
+
+/* SSO chip */
+.ssoChip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 4px var(--sp-3);
+  border-radius: var(--r-pill);
+  font-size: var(--text-label);
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+.ssoChip[data-valid="true"] {
+  background: var(--success-tint);
+  color: var(--success);
+}
+.ssoChip[data-valid="false"],
+.ssoChip:not([data-valid]) {
+  background: var(--surface-2);
+  color: var(--ink-faint);
+}
+
+/* Account chip */
+.accountWrap { position:relative; }
+
+.accountChip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 36px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-family: var(--font);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+.accountChip:hover { background: var(--surface-2); box-shadow: var(--e1); }
+
+.accountAvatar {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--primary-tint-2);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.accountName { max-width: 80px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.tierPill {
+  padding: 2px 6px;
+  border-radius: var(--r-pill);
+  font-size: var(--text-label);
+  font-weight: 700;
+}
+.tierBRONZE { background:var(--tier-bronze-bg); color:var(--tier-bronze); }
+.tierSILVER { background:var(--tier-silver-bg); color:var(--tier-silver); }
+.tierGOLD   { background:var(--tier-gold-bg);   color:var(--tier-gold); }
+.tierVIP    { background:var(--tier-vip-bg);    color:var(--tier-vip); }
+
+.chevron { color:var(--ink-faint); transition:transform var(--dur-fast) var(--ease-out); }
+
+/* Account dropdown */
+.accountMenu {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  right: 0;
+  min-width: 220px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--e3);
+  padding: var(--sp-2) 0;
+  z-index: var(--z-dropdown);
+  animation: menuIn var(--dur-fast) var(--ease-out) both;
+}
+
+.menuMeta { padding: var(--sp-3) var(--sp-4) var(--sp-2); }
+.menuName  { font-size:var(--text-body); font-weight:700; color:var(--ink); }
+.menuEmail { font-size:var(--text-small); color:var(--ink-muted); margin-top:2px; }
+.ssoProof  {
+  display:flex; align-items:center; gap:var(--sp-1);
+  margin-top:var(--sp-2);
+  font-size:var(--text-label); font-weight:600; color:var(--success);
+  background:var(--success-tint); padding:4px var(--sp-2); border-radius:var(--r-sm);
+}
+.menuDivider { border:none; height:1px; background:var(--line); margin:var(--sp-1) 0; }
+.menuItem {
+  display:flex; align-items:center; gap:var(--sp-2);
+  width:100%; padding:var(--sp-3) var(--sp-4);
+  background:none; border:none; font-family:var(--font);
+  font-size:var(--text-body); font-weight:500; color:var(--ink);
+  text-align:left; cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-out);
+}
+.menuItem:hover { background:var(--surface); }
+.menuItemDanger { color:var(--danger); }
+.menuItemDanger:hover { background:var(--danger-tint); }
+
+/* Login button (unauthenticated) */
+.loginBtn {
+  display:flex; align-items:center; gap:var(--sp-2);
+  height:36px; padding:0 var(--sp-4);
+  background:var(--primary); color:var(--on-primary);
+  border:none; border-radius:var(--r-pill);
+  font-family:var(--font); font-size:var(--text-small); font-weight:600;
+  cursor:pointer;
+  transition:background var(--dur-fast) var(--ease-out);
+}
+.loginBtn:hover { background:var(--primary-press); }
+
+/* ── Site content transitions ─────────────────────────────── */
+.siteContent { flex:1; display:flex; flex-direction:column; }
+
+.siteEnter {
+  animation: siteIn var(--dur-base) var(--ease-out) both;
+}
+.siteExit {
+  animation: siteOut var(--dur-fast) var(--ease-out) both;
+}
+
+/* ── Keyframes ────────────────────────────────────────────── */
+@keyframes siteIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes siteOut {
+  from { opacity:1; transform:translateY(0); }
+  to   { opacity:0; transform:translateY(-4px); }
+}
+@keyframes menuIn {
+  from { opacity:0; transform:translateY(-6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width:480px) {
+  .topbar { padding:0 var(--sp-4); gap:var(--sp-3); }
+  .brandName { display:none; }
+  .accountName { display:none; }
+  .ssoChip span { display:none; }
+}

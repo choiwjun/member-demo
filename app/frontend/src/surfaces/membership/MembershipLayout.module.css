@@ -1,0 +1,160 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-neutral-50);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--color-neutral-0);
+  border-bottom: 1px solid var(--color-neutral-200);
+  box-shadow: var(--shadow-xs);
+}
+
+.topbarInner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-600);
+}
+
+.userArea {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.userName {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+}
+
+.grade {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.grade[data-grade="BRONZE"] { background: #f4e4d0; color: #8b5e3c; }
+.grade[data-grade="SILVER"] { background: #e8e8e8; color: #5c5c5c; }
+.grade[data-grade="GOLD"]   { background: #fef3c7; color: #b45309; }
+.grade[data-grade="VIP"]    { background: #ede9fe; color: #6d28d9; }
+
+.pendingBadge {
+  padding: 2px var(--space-2);
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.logoutBtn {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-400);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.logoutBtn:hover { color: var(--color-neutral-700); background: var(--color-neutral-100); }
+
+.loginBtn {
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-brand-500);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.loginBtn:hover { background: var(--color-brand-600); }
+
+.content {
+  flex: 1;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) 80px;
+}
+
+/* Bottom nav */
+.bottomNav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--color-neutral-0);
+  border-top: 1px solid var(--color-neutral-200);
+  display: flex;
+  z-index: var(--z-sticky);
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+}
+
+.navItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--color-neutral-500);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-fast);
+  min-height: 44px;
+  position: relative;
+}
+
+.navItem::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-brand-500);
+  border-radius: 2px 2px 0 0;
+  transition: width var(--transition-fast);
+}
+
+.navActive {
+  color: var(--color-brand-500);
+}
+
+.navActive::after {
+  width: 24px;
+}
+
+.navIcon {
+  font-size: 1.25rem;
+}
+
+.navLabel {
+  font-size: 10px;
+}

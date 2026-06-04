@@ -1,0 +1,179 @@
+/* ── Button ──────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 44px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-pill);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  border: none;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn svg { flex-shrink: 0; }
+
+/* solid */
+.btnSolid {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btnSolid:hover:not(:disabled) { background: var(--primary-press); }
+.btnSolid:focus-visible { box-shadow: 0 0 0 3px var(--primary-tint-2); }
+
+/* soft */
+.btnSoft {
+  background: var(--primary-tint);
+  color: var(--primary);
+}
+.btnSoft:hover:not(:disabled) { background: var(--primary-tint-2); }
+
+/* ghost */
+.btnGhost {
+  background: transparent;
+  color: var(--ink-muted);
+}
+.btnGhost:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* outline */
+.btnOutline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+.btnOutline:hover:not(:disabled) {
+  background: var(--primary-tint);
+}
+
+/* sizes */
+.btnSm { height: 36px; padding: 0 var(--sp-4); font-size: var(--text-small); }
+.btnLg { height: 52px; padding: 0 var(--sp-8); font-size: 1rem; }
+.btnFull { width: 100%; }
+
+/* loading spinner inside button */
+.btnSpinner {
+  width: 16px; height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+}
+
+/* ── Skeleton ─────────────────────────────────────────────── */
+.skel {
+  background: linear-gradient(90deg,
+    var(--surface-2) 25%,
+    var(--line) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--r-sm);
+}
+
+/* ── Badge/Chip ───────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 3px var(--sp-2);
+  border-radius: var(--r-pill);
+  font-family: var(--font);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badgeSuccess { background: var(--success-tint); color: var(--success); }
+.badgeDanger  { background: var(--danger-tint);  color: var(--danger); }
+.badgeWarning { background: var(--warning-tint); color: var(--warning); }
+.badgeInfo    { background: var(--info-tint);    color: var(--info); }
+.badgePrimary { background: var(--primary-tint); color: var(--primary); }
+.badgeNeutral { background: var(--surface-2);    color: var(--ink-muted); }
+
+/* ── Tier badge ───────────────────────────────────────────── */
+.tierBronze { background: var(--tier-bronze-bg); color: var(--tier-bronze); }
+.tierSilver { background: var(--tier-silver-bg); color: var(--tier-silver); }
+.tierGold   { background: var(--tier-gold-bg);   color: var(--tier-gold); }
+.tierVip    { background: var(--tier-vip-bg);    color: var(--tier-vip); }
+
+/* ── Input ─────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--bg);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+  appearance: none;
+}
+.input::placeholder { color: var(--ink-faint); }
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-tint-2);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-tint);
+}
+.inputDate { cursor: pointer; }
+.select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2362544e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--sp-3) center;
+  padding-right: var(--sp-8);
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+}
+
+/* ── Divider ───────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--line);
+  border: none;
+}
+
+/* ── Gradient thumbnail placeholder ──────────────────────── */
+.thumbGradient1 { background: linear-gradient(135deg, oklch(0.92 0.04 24) 0%, oklch(0.88 0.06 40) 100%); }
+.thumbGradient2 { background: linear-gradient(135deg, oklch(0.93 0.04 150) 0%, oklch(0.88 0.05 160) 100%); }
+.thumbGradient3 { background: linear-gradient(135deg, oklch(0.93 0.03 240) 0%, oklch(0.88 0.05 250) 100%); }
+.thumbGradient4 { background: linear-gradient(135deg, oklch(0.93 0.04 75) 0%, oklch(0.88 0.06 88) 100%); }
+.thumbGradient5 { background: linear-gradient(135deg, oklch(0.91 0.03 300) 0%, oklch(0.87 0.05 310) 100%); }
+
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

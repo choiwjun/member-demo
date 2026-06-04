@@ -1,0 +1,7 @@
+{
+  "name": "membership-demo-rehearsal",
+  "private": true,
+  "type": "module",
+  "scripts": { "shots": "node rehearse.mjs" },
+  "devDependencies": { "playwright": "^1.49.0" }
+}

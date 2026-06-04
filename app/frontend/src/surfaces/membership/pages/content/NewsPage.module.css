@@ -1,0 +1,22 @@
+.page { animation: fadeIn var(--dur-base) var(--ease-out) both; }
+.typeTabs { display:flex; gap:var(--sp-2); margin-bottom:var(--sp-4); }
+.typeTab {
+  padding:var(--sp-2) var(--sp-4); border-radius:var(--r-pill);
+  border:1.5px solid var(--line); background:var(--bg); color:var(--ink-muted);
+  font-family:var(--font); font-size:var(--text-small); font-weight:600;
+  cursor:pointer; transition:all var(--dur-fast) var(--ease-out);
+}
+.typeTab[data-active="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.skelList { display:flex; flex-direction:column; gap:0; }
+.skelItem { height:84px; border-radius:0; border-bottom:1px solid var(--line); }
+.center { display:flex; justify-content:center; padding:var(--sp-12); }
+.list { display:flex; flex-direction:column; }
+.item { display:flex; gap:var(--sp-3); padding:var(--sp-4) 0; border-bottom:1px solid var(--line); }
+.item:last-child { border-bottom:none; }
+.itemLeft { display:flex; gap:var(--sp-3); flex:1; align-items:flex-start; }
+.typeBadge { flex-shrink:0; }
+.itemTitle { font-size:var(--text-small); font-weight:700; color:var(--ink); line-height:var(--lh-snug); margin-bottom:var(--sp-1); }
+.itemSummary { font-size:var(--text-label); color:var(--ink-muted); line-height:var(--lh-relaxed); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:var(--sp-1); }
+.itemDate { font-size:10px; color:var(--ink-faint); }
+.empty { text-align:center; padding:var(--sp-10); color:var(--ink-faint); font-size:var(--text-small); }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }

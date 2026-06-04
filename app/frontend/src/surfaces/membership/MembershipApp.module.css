@@ -1,0 +1,77 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.content {
+  flex: 1;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) 80px;
+  overflow: auto;
+}
+
+/* ── Bottom nav ──────────────────────────────────────────── */
+.bottomNav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: stretch;
+  z-index: var(--z-sticky);
+}
+
+.navItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--ink-faint);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: color var(--dur-fast) var(--ease-out);
+  min-height: 44px;
+  position: relative;
+}
+
+.navItem:hover { color: var(--ink-muted); }
+
+.navActive {
+  color: var(--primary) !important;
+}
+
+/* active dot */
+.navActive::before {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  width: 4px; height: 4px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+.navIcon { transition: transform var(--dur-fast) var(--ease-out); }
+.navActive .navIcon { transform: translateY(-1px); }
+
+.navLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.navLogin { color: var(--primary); }

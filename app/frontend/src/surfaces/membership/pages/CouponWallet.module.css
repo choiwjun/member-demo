@@ -1,0 +1,35 @@
+.page { animation:pageIn var(--dur-base) var(--ease-out) both; }
+.pageHead { display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-6); }
+.pageTitle { font-size:var(--text-h1); font-weight:800; color:var(--ink); }
+
+.skelList { display:flex; flex-direction:column; gap:var(--sp-3); }
+.skelItem { height:88px; border-radius:var(--r-lg); }
+.errorBanner { background:var(--danger-tint); color:var(--danger); padding:var(--sp-3) var(--sp-4); border-radius:var(--r-md); font-size:var(--text-small); }
+
+.empty {
+  padding:var(--sp-18) var(--sp-4); text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:var(--sp-4);
+}
+.emptyIcon { color:var(--line-strong); }
+.emptyTitle { font-size:var(--text-h2); font-weight:700; color:var(--ink); }
+.emptyDesc { font-size:var(--text-small); color:var(--ink-muted); max-width:28ch; }
+
+.list { display:flex; flex-direction:column; gap:var(--sp-3); }
+.couponCard {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:var(--sp-4); padding:var(--sp-4) var(--sp-5);
+  border-radius:var(--r-xl); border:1px solid rgba(0,0,0,.04);
+}
+.couponLeft { display:flex; align-items:center; gap:var(--sp-3); flex:1; min-width:0; }
+.couponIconWrap {
+  width:44px; height:44px; border-radius:var(--r-md);
+  background:rgba(255,255,255,.7); display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.couponType  { font-size:var(--text-label); font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:2px; }
+.couponTitle { font-size:var(--text-body); font-weight:600; color:var(--ink); margin-bottom:2px; }
+.couponDate  { font-size:var(--text-small); color:var(--ink-faint); }
+
+.notice { text-align:center; margin-top:var(--sp-6); font-size:var(--text-label); color:var(--ink-faint); }
+
+@keyframes pageIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }

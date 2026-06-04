@@ -1,0 +1,69 @@
+.card {
+  border-radius:var(--r-xl); padding:var(--sp-5);
+  border:1px solid var(--line);
+}
+
+/* Header */
+.header { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--sp-4); }
+.badge {
+  display:flex; align-items:center; gap:var(--sp-2);
+  padding:var(--sp-2) var(--sp-4);
+  border-radius:var(--r-pill);
+  background:rgba(255,255,255,.7);
+}
+.badgeIcon { font-size:1.125rem; font-weight:900; }
+.badgeName { font-size:var(--text-h3); font-weight:800; }
+
+.nextGoal { text-align:right; }
+.nextLabel { display:block; font-size:var(--text-label); color:var(--ink-muted); margin-bottom:2px; }
+.pct { font-size:var(--text-h3); font-weight:800; color:var(--ink); }
+.maxLabel { font-size:var(--text-label); font-weight:700; color:var(--ink-faint); }
+
+/* Progress */
+.progressSection { margin-bottom:var(--sp-4); }
+.track {
+  height:6px; background:rgba(0,0,0,.08); border-radius:var(--r-pill); overflow:hidden;
+  margin-bottom:var(--sp-2);
+}
+.fill {
+  height:100%; border-radius:var(--r-pill);
+  transition:width .6s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.fill::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.4) 50%,transparent 100%);
+  animation:shimmer 2s infinite;
+}
+.progressDesc { font-size:var(--text-small); color:var(--ink-muted); }
+
+/* Steps */
+.steps {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  position:relative; margin-bottom:var(--sp-4);
+}
+.step { display:flex; flex-direction:column; align-items:center; gap:var(--sp-1); flex:1; position:relative; }
+.stepLine {
+  position:absolute; top:10px; right:50%; left:-50%;
+  height:2px; background:var(--line);
+}
+.stepLineDone { background:currentColor; }
+.stepDot {
+  width:20px; height:20px; border-radius:50%;
+  border:2px solid var(--line); background:var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:800; color:white;
+  position:relative; z-index:1;
+  transition:all var(--dur-fast) var(--ease-out);
+}
+.stepDotDone { border-color:transparent; }
+.stepDotCurrent { transform:scale(1.25); box-shadow:0 0 0 4px rgba(0,0,0,.08); }
+.stepCheck { font-size:9px; font-weight:800; color:white; }
+.stepLabel { font-size:var(--text-label); color:var(--ink-faint); white-space:nowrap; }
+
+/* Benefits */
+.benefits { list-style:none; display:flex; flex-direction:column; gap:var(--sp-2); border-top:1px solid rgba(0,0,0,.06); padding-top:var(--sp-4); }
+.benefit { display:flex; align-items:center; gap:var(--sp-2); font-size:var(--text-small); color:var(--ink); }
+.benefitDot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+
+@keyframes shimmer { from{transform:translateX(-100%)} to{transform:translateX(100%)} }

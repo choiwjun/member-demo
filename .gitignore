@@ -1,0 +1,24 @@
+# Project-local installed skills.
+# These are third-party repos cloned by scripts/install-skills.ps1, each carrying its
+# own nested .git (embedded repository). Reinstall per machine with the script instead
+# of committing them. To bundle them into this repo instead, remove this rule and the
+# nested .git folders.
+.agents/skills/
+
+# Personal local Claude Code settings (permission mode / auto-approve) — do not commit.
+.claude/settings.local.json
+
+# Rehearsal tool deps (playwright) — reinstall with: npm --prefix tools/rehearsal install
+tools/rehearsal/node_modules/
+
+# Dependencies & build artifacts (anywhere)
+node_modules/
+dist/
+build/
+
+# Demo DB (re-seeds on server start)
+app/backend/data/
+
+# OS
+.DS_Store
+Thumbs.db

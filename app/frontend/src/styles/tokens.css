@@ -1,0 +1,118 @@
+/* ============================================================
+   DESIGN TOKENS — 맘앤베이비 멤버십 (DESIGN.md v2)
+   OKLCH color space · Pretendard Variable · Lucide icons
+   Mood: 따뜻하되 절제된 프리미엄 (나이키/스벅 + 토스/당근)
+   ============================================================ */
+
+:root {
+  /* ── Surface / Background ─────────────────────────────── */
+  --bg:          oklch(1 0 0);
+  --surface:     oklch(0.985 0.004 40);
+  --surface-2:   oklch(0.965 0.006 40);
+  --line:        oklch(0.915 0.006 40);
+  --line-strong: oklch(0.875 0.008 40);
+
+  /* ── Ink ──────────────────────────────────────────────── */
+  --ink:         oklch(0.23 0.012 40);
+  --ink-muted:   oklch(0.50 0.012 40);
+  --ink-faint:   oklch(0.62 0.010 40);
+
+  /* ── Brand primary ────────────────────────────────────── */
+  --primary:         oklch(0.60 0.13 24);
+  --primary-press:   oklch(0.53 0.13 24);
+  --primary-tint:    oklch(0.965 0.03 24);
+  --primary-tint-2:  oklch(0.940 0.05 24);
+  --on-primary:      oklch(1 0 0);
+
+  /* ── Semantic ─────────────────────────────────────────── */
+  --success:      oklch(0.60 0.10 150);
+  --success-tint: oklch(0.96 0.03 150);
+  --warning:      oklch(0.74 0.13 75);
+  --warning-tint: oklch(0.97 0.03 75);
+  --danger:       oklch(0.57 0.18 25);
+  --danger-tint:  oklch(0.97 0.03 25);
+  --info:         oklch(0.58 0.09 240);
+  --info-tint:    oklch(0.96 0.03 240);
+
+  /* ── Tier metallic ────────────────────────────────────── */
+  --tier-bronze:    oklch(0.63 0.08 55);
+  --tier-bronze-bg: oklch(0.97 0.02 55);
+  --tier-silver:    oklch(0.54 0.012 250);
+  --tier-silver-bg: oklch(0.97 0.004 250);
+  --tier-gold:      oklch(0.72 0.12 88);
+  --tier-gold-bg:   oklch(0.97 0.03 88);
+  --tier-vip:       oklch(0.45 0.07 300);
+  --tier-vip-bg:    oklch(0.97 0.02 300);
+
+  /* Social */
+  --kakao:       #FEE500;
+  --kakao-ink:   #191919;
+  --naver:       #03C75A;
+  --naver-ink:   #fff;
+  --google-border:#dadce0;
+  --google-ink:  #3c4043;
+  --apple-bg:    oklch(0.14 0 0);
+  --apple-ink:   #fff;
+
+  /* ── Typography ───────────────────────────────────────── */
+  --font: 'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,
+          'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --text-display: 2rem;
+  --text-h1:      1.5rem;
+  --text-h2:      1.25rem;
+  --text-h3:      1.125rem;
+  --text-body:    0.9375rem;
+  --text-small:   0.8125rem;
+  --text-label:   0.75rem;
+  --lh-tight:  1.2;
+  --lh-snug:   1.35;
+  --lh-normal: 1.55;
+  --lh-loose:  1.7;
+
+  /* ── Spacing ──────────────────────────────────────────── */
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-14: 56px;
+  --sp-18: 72px;
+
+  /* ── Radius ───────────────────────────────────────────── */
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   20px;
+  --r-pill: 999px;
+
+  /* ── Elevation ────────────────────────────────────────── */
+  --e1: 0 1px 2px rgba(28,18,14,.06),0 1px 1px rgba(28,18,14,.04);
+  --e2: 0 6px 16px rgba(28,18,14,.08);
+  --e3: 0 16px 40px rgba(28,18,14,.12);
+
+  /* ── Motion ───────────────────────────────────────────── */
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --dur-fast: 160ms;
+  --dur-base: 200ms;
+  --dur-slow: 240ms;
+
+  /* ── Z-index ──────────────────────────────────────────── */
+  --z-base:    0;
+  --z-raised:  1;
+  --z-dropdown:100;
+  --z-sticky:  200;
+  --z-overlay: 300;
+  --z-modal:   400;
+  --z-toast:   500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
