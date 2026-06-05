@@ -63,6 +63,25 @@ function seedCore(ts: string) {
      VALUES ('gh_seed_m1','m1','BRONZE','SILVER','첫 구매 + 자녀 등록 보너스',@ts)`
   ).run({ ts });
 
+  // m1 콜드스타트 Retry 대상: 셋째(childOrder=3) 504 timeout FAILED 로그 1건.
+  // (인스턴스 분리/서버리스 콜드스타트에서도 어드민 API 모니터링에 Retry 대상이 항상 존재)
+  const failReq = JSON.stringify({ memberId: 'm1', childOrder: 3, childrenCount: 3 });
+  const failRes = JSON.stringify({
+    ok: false,
+    error: {
+      code: 'GODOMALL_TIMEOUT',
+      message: '고도몰 혜택 발급 API 응답 시간 초과(504). 잠시 후 재시도해 주세요.',
+    },
+  });
+  db.prepare(
+    `INSERT INTO godomall_api_logs (id, endpoint, member_id, request, response, status, retried, child_id, child_order, children_count, created_at)
+     VALUES ('log_seed_fail_m1','/godomall-mock/benefits/issue','m1',@req,@res,'FAILED',0,NULL,3,3,@ts)`
+  ).run({ req: failReq, res: failRes, ts });
+  db.prepare(
+    `INSERT INTO benefit_grants (id, member_id, child_id, benefit_code, status, log_id, created_at)
+     VALUES ('grant_seed_fail_m1','m1',NULL,'MULTICHILD_PREMIUM','FAILED','log_seed_fail_m1',@ts)`
+  ).run({ ts });
+
   // ── m2 박서준: pending + 미인식 OCR 서류(수동) → 어드민 승인 큐 노출 ──
   db.prepare(
     `INSERT INTO members (id, email, name, birth_date, gender, status, grade, joined_via, act_posts, act_attendance, act_events, act_surveys, created_at)

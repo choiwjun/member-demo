@@ -201,6 +201,9 @@
   transition: margin-left var(--dur-base) var(--ease-out);
   min-width: 0;
 }
+/* Desktop margin variants driven by sidebar state */
+.mainWide   { margin-left: 240px; }
+.mainNarrow { margin-left: 56px; }
 
 /* Topbar */
 .topbar {
@@ -268,6 +271,82 @@
   overflow: auto;
 }
 
+/* Hamburger toggle — only visible on mobile */
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  flex-shrink: 0;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.hamburger:hover { background: var(--surface-2); }
+
+/* Overlay backdrop — only appears on mobile when sidebar is open */
+.overlay {
+  display: none;
+}
+
+/* ── Mobile: ≤768px ───────────────────────────────────────── */
 @media (max-width: 768px) {
-  .sidebarOpen { width: 220px; }
+  /* Sidebar becomes an off-canvas drawer (overlay, not push) */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform var(--dur-base) var(--ease-out),
+                width var(--dur-base) var(--ease-out);
+    z-index: var(--z-modal, 400);
+  }
+  /* When mobile drawer is open */
+  .sidebarMobileOpen {
+    transform: translateX(0);
+    width: 240px !important;
+  }
+  /* Desktop open/close widths don't shift main on mobile */
+  .sidebarOpen,
+  .sidebarClosed {
+    width: 240px;
+  }
+
+  /* Backdrop overlay */
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: calc(var(--z-modal, 400) - 1);
+    animation: fadeIn 160ms var(--ease-out) forwards;
+  }
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+  /* Main takes full width — no sidebar push */
+  .main,
+  .mainWide,
+  .mainNarrow {
+    margin-left: 0 !important;
+  }
+
+  /* Show hamburger in topbar */
+  .hamburger { display: flex; }
+
+  /* Collapse button is redundant on mobile */
+  .collapseBtn { display: none; }
+
+  /* Tables scroll horizontally */
+  .content {
+    overflow-x: auto;
+  }
+
+  /* Topbar adjustments */
+  .topbar {
+    padding: 0 var(--sp-3);
+    gap: var(--sp-2);
+  }
+  .topbarTitle {
+    font-size: var(--text-label);
+  }
 }

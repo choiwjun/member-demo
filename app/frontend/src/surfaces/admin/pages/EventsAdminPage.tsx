@@ -17,7 +17,7 @@ const STATUS_CLS: Record<string, string> = {
 }
 
 const STATUS_LABEL: Record<string, string> = {
-  recruiting: '모집 중', applying: '신청 마감', announced: '당첨 발표', review: '후기', closed: '종료',
+  recruiting: '모집 중', applying: '신청/심사 중', announced: '당첨 발표', review: '후기', closed: '종료',
 }
 
 const NEXT_STATUS: Partial<Record<AdminEvent['status'], AdminEvent['status']>> = {
@@ -173,7 +173,7 @@ export function EventsAdminPage() {
                                 {applicants!.list.map(ap => (
                                   <span key={ap.id}
                                     className={`${uiStyles.badge} ${ap.isWinner ? uiStyles.badgeWarning : uiStyles.badgeNeutral}`}>
-                                    {ap.memberName ?? ap.memberId}
+                                    {ap.memberName ?? ap.name ?? ap.memberId}
                                     {ap.isWinner ? ' ★' : ''}
                                   </span>
                                 ))}

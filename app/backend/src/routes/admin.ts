@@ -459,6 +459,7 @@ adminRouter.get('/events/:id/applicants', (req, res) => {
   const applicants = rows.map((r) => ({
     id: r.id,
     name: r.name,
+    memberName: r.name, // 프론트가 memberName을 읽음 (name도 유지)
     memberId: r.member_id,
     isWinner: !!r.is_winner,
     appliedAt: r.applied_at,
@@ -530,10 +531,14 @@ function contentView(c: ContentRow) {
     id: c.id,
     kind: c.kind,
     stage: c.stage,
+    // 프론트 CMS 계약: status/category/updatedAt (additive)
+    status: 'published' as const, // 데모: 시드/업로드 콘텐츠는 게시 상태
+    category: c.stage, // 라이브러리 생애주기(stage)를 category로 매핑
     title: c.title,
     summary: c.summary,
     thumbnail: c.thumbnail,
     createdAt: c.created_at,
+    updatedAt: c.created_at, // 데모: 갱신시각 = 생성시각 (수정 시 동일값)
   };
 }
 

@@ -1,12 +1,12 @@
 // @file src/surfaces/admin/AdminLayout.tsx
 // Admin back-office — sidebar + topbar + role toggle (lucide icons)
 
-import { NavLink, Outlet } from 'react-router-dom'
-import { useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useState, useEffect } from 'react'
 import {
   LayoutDashboard, Activity, ClipboardList, Users, Baby, TrendingUp,
   ChevronLeft, ChevronRight, Star, Wrench, Shield, Lock,
-  BookText, CalendarDays
+  BookText, CalendarDays, Menu, X
 } from 'lucide-react'
 import { getAdminRole, setAdminRole } from '../../lib/api'
 import styles from './AdminLayout.module.css'
@@ -43,7 +43,12 @@ const CAP_MATRIX = {
 
 export function AdminLayout() {
   const [role, setRole] = useState<AdminRole>(() => getAdminRole() as AdminRole)
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(true)       // desktop collapse state
+  const [mobileOpen, setMobileOpen] = useState(false)  // mobile drawer state
+  const location = useLocation()
+
+  // Close mobile drawer on route change
+  useEffect(() => { setMobileOpen(false) }, [location.pathname])
 
   function toggleRole() {
     const next: AdminRole = role === 'superadmin' ? 'admin' : 'superadmin'
@@ -51,20 +56,34 @@ export function AdminLayout() {
   }
 
   const visible = NAV_ITEMS.filter(i => role === 'superadmin' || !i.superadminOnly)
+  // Show labels: always in mobile drawer (mobileOpen), or on desktop when open
+  const showLabels = open  // on mobile CSS overrides, sidebar is always 240px when open
 
   return (
     <div className={styles.shell} data-role={role}>
+      {/* Mobile overlay backdrop */}
+      {mobileOpen && (
+        <div className={styles.overlay} onClick={() => setMobileOpen(false)} aria-hidden="true" />
+      )}
+
       {/* Sidebar */}
-      <aside className={`${styles.sidebar} ${open ? styles.sidebarOpen : styles.sidebarClosed}`}
-        data-role={role} aria-label="어드민 사이드바">
+      <aside
+        className={[
+          styles.sidebar,
+          open ? styles.sidebarOpen : styles.sidebarClosed,
+          mobileOpen ? styles.sidebarMobileOpen : '',
+        ].join(' ')}
+        data-role={role}
+        aria-label="어드민 사이드바">
+
         {/* Header */}
         <div className={styles.sidebarHead}>
           <Shield size={20} strokeWidth={1.75} aria-hidden="true" className={styles.headIcon} />
-          {open && <span className={styles.headTitle}>관리자 콘솔</span>}
+          {(open || mobileOpen) && <span className={styles.headTitle}>관리자 콘솔</span>}
         </div>
 
         {/* Role block */}
-        {open && (
+        {(open || mobileOpen) && (
           <div className={styles.roleBlock} data-role={role}>
             <div className={styles.roleRow}>
               {role === 'superadmin'
@@ -98,7 +117,7 @@ export function AdminLayout() {
                 `${styles.navItem} ${isActive ? styles.navActive : ''} ${superadminOnly ? styles.navSA : ''}`}
               title={label}>
               <Icon size={18} strokeWidth={1.75} aria-hidden="true" className={styles.navIcon} />
-              {open && (
+              {(showLabels || mobileOpen) && (
                 <span className={styles.navLabel}>
                   {label}
                   {superadminOnly && <span className={styles.saBadge}>SA</span>}
@@ -106,7 +125,7 @@ export function AdminLayout() {
               )}
             </NavLink>
           ))}
-          {role === 'admin' && open && (
+          {role === 'admin' && (showLabels || mobileOpen) && (
             <div className={styles.lockedItem} title="최고관리자 전용">
               <Lock size={18} strokeWidth={1.75} aria-hidden="true" className={styles.navIcon} />
               <span className={styles.navLabel}>회원 관리</span>
@@ -114,6 +133,7 @@ export function AdminLayout() {
           )}
         </nav>
 
+        {/* Desktop collapse button */}
         <button className={styles.collapseBtn}
           onClick={() => setOpen(o => !o)}
           aria-label={open ? '사이드바 접기' : '사이드바 펼치기'}>
@@ -123,9 +143,18 @@ export function AdminLayout() {
         </button>
       </aside>
 
-      {/* Main */}
-      <div className={styles.main} style={{ marginLeft: open ? 240 : 56 }}>
+      {/* Main — margin driven by CSS class, not inline style */}
+      <div className={`${styles.main} ${open ? styles.mainWide : styles.mainNarrow}`}>
         <header className={styles.topbar}>
+          {/* Hamburger — only visible on mobile via CSS */}
+          <button
+            className={styles.hamburger}
+            onClick={() => setMobileOpen(o => !o)}
+            aria-label={mobileOpen ? '메뉴 닫기' : '메뉴 열기'}>
+            {mobileOpen
+              ? <X size={20} strokeWidth={2} aria-hidden="true" />
+              : <Menu size={20} strokeWidth={2} aria-hidden="true" />}
+          </button>
           <span className={styles.topbarTitle}>맘앤베이비 관리자</span>
           <div className={styles.topbarRight}>
             <div className={styles.topbarRole} data-role={role}>

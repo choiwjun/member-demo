@@ -100,13 +100,23 @@ export function ContentsPage() {
                     </span>
                   </td>
                   <td className={a.cellBold}>{c.title}</td>
-                  <td className={a.cellMuted}>{c.category ?? '-'}</td>
+                  <td className={a.cellMuted}>{c.category ?? c.stage ?? '-'}</td>
                   <td>
-                    <span className={`${uiStyles.badge} ${c.status==='published'?uiStyles.badgeSuccess:uiStyles.badgeWarning}`}>
-                      {c.status==='published'?'게시됨':'임시저장'}
-                    </span>
+                    {(() => {
+                      const s = c.status
+                      const isDraft = s === 'draft'
+                      return (
+                        <span className={`${uiStyles.badge} ${isDraft ? uiStyles.badgeWarning : uiStyles.badgeSuccess}`}>
+                          {isDraft ? '임시저장' : '게시됨'}
+                        </span>
+                      )
+                    })()}
                   </td>
-                  <td className={a.cellTime}>{c.updatedAt ? new Date(c.updatedAt).toLocaleDateString('ko-KR') : '-'}</td>
+                  <td className={a.cellTime}>
+                    {(c.updatedAt ?? c.createdAt)
+                      ? new Date(c.updatedAt ?? c.createdAt).toLocaleDateString('ko-KR')
+                      : '-'}
+                  </td>
                   <td>
                     <div style={{ display: 'flex', gap: 'var(--sp-2)' }}>
                       <Btn variant="ghost" size="sm"

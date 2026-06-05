@@ -14,7 +14,7 @@ import {
   type CouponRow,
 } from '../serializers.js';
 import { issueChildBenefit } from '../services/benefits.js';
-import { tierProgress } from '../services/tiering.js';
+import { tierProgress, gradeLabel, gradeBenefits } from '../services/tiering.js';
 
 export const membersRouter = Router();
 
@@ -40,20 +40,30 @@ const TIER_META: Record<string, { tier: number; label: string; next: string | nu
   VIP: { tier: 4, label: 'VIP', next: null },
 };
 
-// 활동기반 티어 객체 구성 (M5, 요구2)
+// 활동기반 티어 객체 구성 (M5, 요구2) — 프론트 TierInfo 형태에 맞춤.
+// 노출 키: current, currentLabel, next, nextLabel, progressPct, progressDesc, benefits
+// (기존 키 tier/label/next/progress/activityScore/... 도 additive 로 유지)
 function buildTier(member: MemberRow, childCount: number) {
   const base = TIER_META[member.grade] ?? TIER_META.BRONZE;
   const { activity, activityScore } = activityOf(member);
   const prog = tierProgress(member.grade, activityScore, childCount);
   return {
+    // ── 기존(하위호환) 필드: tier, label, (base.next는 아래 명시값으로 덮어씀) ──
     ...base,
-    progress: prog.progressPct, // 기존 필드 유지(숫자 %)
+    progress: prog.progressPct,
     activityScore,
     activity,
     tierScore: prog.score,
     nextGrade: prog.nextGrade,
     pointsToNext: prog.pointsToNext,
+    // ── 프론트 TierInfo 계약(명시 — 항상 우선) ──
+    current: member.grade,
+    currentLabel: gradeLabel(member.grade),
+    next: prog.nextGrade,
+    nextLabel: prog.nextGrade ? gradeLabel(prog.nextGrade) : null,
+    progressPct: prog.progressPct,
     progressDesc: prog.progressDesc,
+    benefits: gradeBenefits(member.grade),
   };
 }
 

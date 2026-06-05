@@ -273,8 +273,9 @@ export interface AdminContent {
   title: string
   body?: string
   category?: string
+  stage?: string          // backend alias for category (defensive)
   lifecycle?: string
-  status: 'published' | 'draft'
+  status?: 'published' | 'draft'  // may be absent; treat absence as 'published'
   createdAt: string
   updatedAt?: string
 }
@@ -296,6 +297,7 @@ export interface EventApplicant {
   id: string
   memberId: string
   memberName?: string
+  name?: string           // backend alias for memberName (defensive)
   appliedAt: string
   isWinner?: boolean
 }

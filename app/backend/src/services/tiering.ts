@@ -6,6 +6,30 @@
 export const GRADE_ORDER = ['BRONZE', 'SILVER', 'GOLD', 'VIP'] as const;
 export type Grade = (typeof GRADE_ORDER)[number];
 
+// 등급 한글 라벨 (프론트 TierInfo currentLabel/nextLabel).
+export const GRADE_LABEL: Record<Grade, string> = {
+  BRONZE: '브론즈',
+  SILVER: '실버',
+  GOLD: '골드',
+  VIP: 'VIP',
+};
+
+export function gradeLabel(grade: string): string {
+  return GRADE_LABEL[grade as Grade] ?? grade;
+}
+
+// 등급별 혜택 (프론트 TierInfo benefits: string[]). 정적 매핑.
+export const GRADE_BENEFITS: Record<Grade, string[]> = {
+  BRONZE: ['가입 웰컴 쿠폰', '커뮤니티 기본 이용', '라이브러리 무료 열람'],
+  SILVER: ['구매 적립 2%', '생일 축하 쿠폰', '전문가 Q&A 우선 노출'],
+  GOLD: ['구매 적립 4%', '무료배송 쿠폰 월 2회', '신상품 사전구매', '프리미엄 콘텐츠 열람'],
+  VIP: ['구매 적립 6%', '다자녀 전용 프리미엄 혜택', '1:1 전문가 상담권', '한정 이벤트 우선 초청', 'VIP 전용 라운지'],
+};
+
+export function gradeBenefits(grade: string): string[] {
+  return GRADE_BENEFITS[grade as Grade] ?? GRADE_BENEFITS.BRONZE;
+}
+
 // 자녀 1명당 가중치 (활동점수에 가산).
 export const CHILD_WEIGHT = 50;
 

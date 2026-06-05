@@ -29,7 +29,28 @@ const META: Record<Grade, {
 const DEFAULT_PCT: Record<Grade,number> = { BRONZE:32, SILVER:58, GOLD:78, VIP:100 }
 
 function parseTier(grade:string, tier?:TierInfo|string|null): TierInfo {
-  if (tier && typeof tier === 'object' && 'progressPct' in tier) return tier as TierInfo
+  if (tier && typeof tier === 'object') {
+    // Normalize: backend may send `progress` instead of `progressPct`
+    const raw = tier as unknown as Record<string, unknown>
+    const pct =
+      typeof raw.progressPct === 'number' ? raw.progressPct :
+      typeof raw.progress    === 'number' ? raw.progress    :
+      null
+    if (pct !== null) {
+      const g2 = (GRADES.includes((raw.current as Grade)) ? raw.current : grade) as Grade
+      const meta2 = META[g2] ?? META['BRONZE']
+      return {
+        current:      (raw.current as string)      ?? g2,
+        currentLabel: (raw.currentLabel as string)  ?? meta2.label,
+        next:         (raw.next as string|null)     ?? null,
+        nextLabel:    (raw.nextLabel as string|null) ?? null,
+        progressPct:  pct,
+        progressDesc: (raw.progressDesc as string)  ?? meta2.nextDesc,
+        benefits:     Array.isArray(raw.benefits)   ? (raw.benefits as string[]) : meta2.benefits,
+      }
+    }
+  }
+  // Pure static fallback — no usable progressPct from backend
   const g = (GRADES.includes(grade as Grade) ? grade : 'BRONZE') as Grade
   const idx = GRADES.indexOf(g)
   const meta = META[g]
