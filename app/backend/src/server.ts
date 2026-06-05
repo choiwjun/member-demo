@@ -41,8 +41,13 @@ app.use((err: unknown, _req: express.Request, res: express.Response, _next: expr
   res.status(500).json({ ok: false, error: { code: 'INTERNAL', message: String(err) } });
 });
 
-app.listen(PORT, () => {
-  console.log(`[membership-demo backend] listening on http://localhost:${PORT}`);
-  console.log(`[db] ${dbInfo.path} (fresh=${dbInfo.isFreshDb}, seeded=${seedResult.seeded})`);
-  console.log('[cors] allow any localhost origin');
-});
+// Serverless(Vercel)에서는 listen 하지 않고 Express app 핸들러만 export.
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`[membership-demo backend] listening on http://localhost:${PORT}`);
+    console.log(`[db] ${dbInfo.path} (fresh=${dbInfo.isFreshDb}, seeded=${seedResult.seeded})`);
+    console.log('[cors] allow any localhost origin');
+  });
+}

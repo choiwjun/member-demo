@@ -5,16 +5,17 @@
 // `node:sqlite` (DatabaseSync) instead — same SQLite engine, same synchronous
 // prepare/get/all/run API, zero native build. Drop-in compatible for this demo.
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SCHEMA_SQL } from './schema.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+// Vercel 번들에서 import.meta.url 이 불안정할 수 있어 로컬에서만 계산 (DATA_DIR 로컬 분기에서만 사용).
+const __dirname = process.env.VERCEL ? '' : dirname(fileURLToPath(import.meta.url));
 
-// app/backend/data/demo.sqlite
-const DATA_DIR = join(__dirname, '..', '..', 'data');
+// Local: app/backend/data/demo.sqlite ; Vercel(serverless): /tmp (writable, ephemeral)
+const DATA_DIR = process.env.VERCEL ? '/tmp/membership-demo' : join(__dirname, '..', '..', 'data');
 const DB_PATH = join(DATA_DIR, 'demo.sqlite');
-const SCHEMA_PATH = join(__dirname, 'schema.sql');
 
 if (!existsSync(DATA_DIR)) {
   mkdirSync(DATA_DIR, { recursive: true });
@@ -27,8 +28,7 @@ db.exec('PRAGMA journal_mode = WAL;');
 db.exec('PRAGMA foreign_keys = ON;');
 
 // Apply schema (idempotent — CREATE TABLE IF NOT EXISTS).
-const schema = readFileSync(SCHEMA_PATH, 'utf-8');
-db.exec(schema);
+db.exec(SCHEMA_SQL);
 
 export const dbInfo = { path: DB_PATH, isFreshDb };
 

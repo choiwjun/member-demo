@@ -2,9 +2,9 @@
 // @SPEC docs/features/membership-demo/API_SPEC.md#admin
 import { Router } from 'express';
 import { db, runInTransaction, queryAll, queryGet } from '../db/index.js';
-import { ok, fail, id, nowIso } from '../util.js';
+import { ok, fail, id, nowIso, delay, feelDelayMs } from '../util.js';
 import { adminRole, requireSuperadmin } from '../middleware/admin.js';
-import { SELF_BASE_URL } from '../config.js';
+import { computeIssue } from '../godomall-mock/service.js';
 import { logView, memberView, activityOf, type LogRow, type MemberRow } from '../serializers.js';
 import { resetAndReseed } from '../db/seed.js';
 import { GRADE_ORDER, gradeForScore, tierScore, type Grade } from '../services/tiering.js';
@@ -38,21 +38,11 @@ adminRouter.post('/api-logs/:id/retry', async (req, res) => {
   const childrenCount = logRow.children_count;
   const childId = logRow.child_id;
 
-  // 동일 요청을 forceSuccess 로 재호출 → 이번엔 성공.
-  const requestBody = { memberId, childOrder, childrenCount, forceSuccess: true };
-  let httpStatus = 500;
-  let responseBody: unknown;
-  try {
-    const r = await fetch(`${SELF_BASE_URL}/godomall-mock/benefits/issue`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(requestBody),
-    });
-    httpStatus = r.status;
-    responseBody = await r.json();
-  } catch (err) {
-    responseBody = { ok: false, error: { code: 'GODOMALL_UNREACHABLE', message: String(err) } };
-  }
+  // 동일 요청을 forceSuccess 로 인프로세스 재호출 → 이번엔 성공.
+  await delay(feelDelayMs());
+  const issue = computeIssue({ memberId, childOrder, childrenCount, forceSuccess: true });
+  const httpStatus: number = issue.httpStatus;
+  const responseBody: unknown = issue.body;
 
   const success = httpStatus === 200 && (responseBody as { ok?: boolean })?.ok === true;
   const ts = nowIso();

@@ -3,7 +3,8 @@
 // Attaches Authorization: Bearer <token> from localStorage["demo_sso_token"]
 // Unwraps { ok, data } / { ok, error }
 
-const BASE_URL = 'http://localhost:4000'
+// Prod (Vercel): same-origin serverless function under /api. Dev: local backend on :4000.
+const BASE_URL = import.meta.env.PROD ? '/api' : 'http://localhost:4000'
 const TOKEN_KEY = 'demo_sso_token'
 
 export function getToken(): string | null {

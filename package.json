@@ -1,0 +1,15 @@
+{
+  "name": "membership-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Membership demo — Vercel deploy root (frontend static + backend serverless function).",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

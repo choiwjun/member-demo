@@ -1,8 +1,9 @@
 // @TASK BE-BENEFITS - 혜택 발급 오케스트레이션 (고도몰 호출 + 로그 + 쿠폰/grant)
 // @SPEC docs/features/membership-demo/ARCHITECTURE.md#3-클라이맥스-데이터-흐름
 import { db } from '../db/index.js';
-import { id, nowIso } from '../util.js';
-import { SELF_BASE_URL, benefitForOrder } from '../config.js';
+import { id, nowIso, delay, feelDelayMs } from '../util.js';
+import { benefitForOrder } from '../config.js';
+import { computeIssue } from '../godomall-mock/service.js';
 
 const GODOMALL_ENDPOINT = '/godomall-mock/benefits/issue';
 
@@ -28,22 +29,11 @@ export async function issueChildBenefit(params: IssueParams): Promise<IssueOutco
   const { memberId, childId, childOrder, childrenCount, forceSuccess } = params;
   const requestBody = { memberId, childOrder, childrenCount, ...(forceSuccess ? { forceSuccess: true } : {}) };
 
-  let httpStatus = 500;
-  let responseBody: unknown;
-  try {
-    const r = await fetch(`${SELF_BASE_URL}${GODOMALL_ENDPOINT}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(requestBody),
-    });
-    httpStatus = r.status;
-    responseBody = await r.json();
-  } catch (err) {
-    responseBody = {
-      ok: false,
-      error: { code: 'GODOMALL_UNREACHABLE', message: String(err) },
-    };
-  }
+  // 고도몰 Mock 인프로세스 호출(서버리스 호환). 체감 지연 유지, request/response는 로그에 그대로 적재.
+  await delay(feelDelayMs());
+  const issue = computeIssue({ memberId, childOrder, childrenCount, forceSuccess: !!forceSuccess });
+  const httpStatus: number = issue.httpStatus;
+  const responseBody: unknown = issue.body;
 
   const success = httpStatus === 200 && (responseBody as { ok?: boolean })?.ok === true;
   const logId = id('log');
